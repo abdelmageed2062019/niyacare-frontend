@@ -14,7 +14,7 @@ export const fetchDoctors = createAsyncThunk(
         "Failed to fetch doctors";
       return rejectWithValue(message);
     }
-  }
+  },
 );
 
 const doctorsSlice = createSlice({
@@ -76,7 +76,7 @@ const doctorsSlice = createSlice({
       .addCase(fetchDoctors.fulfilled, (state, action) => {
         state.loading = false;
         state.all = action.payload;
-        state.filtered = action.payload; // Initially show all doctors
+        state.filtered = action.payload;
         state.error = null;
       })
       .addCase(fetchDoctors.rejected, (state, action) => {

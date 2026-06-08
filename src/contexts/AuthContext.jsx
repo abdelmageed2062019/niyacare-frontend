@@ -21,7 +21,7 @@ export const AuthProvider = ({ children }) => {
         const { data } = await api.get("/user/me");
         setUser(data);
       } catch (err) {
-        console.error("Invalid token");
+        console.error(err);
         setUser(null);
         localStorage.removeItem("token");
       } finally {
@@ -40,7 +40,10 @@ export const AuthProvider = ({ children }) => {
       queryClient.invalidateQueries();
       return { success: true };
     } catch (error) {
-      const errorMessage = error.response?.data?.message || error.message || "Login failed. Please try again.";
+      const errorMessage =
+        error.response?.data?.message ||
+        error.message ||
+        "Login failed. Please try again.";
       return { success: false, error: errorMessage };
     }
   };
@@ -53,7 +56,10 @@ export const AuthProvider = ({ children }) => {
       queryClient.invalidateQueries();
       return { success: true };
     } catch (error) {
-      const errorMessage = error.response?.data?.message || error.message || "Registration failed. Please try again.";
+      const errorMessage =
+        error.response?.data?.message ||
+        error.message ||
+        "Registration failed. Please try again.";
       return { success: false, error: errorMessage };
     }
   };

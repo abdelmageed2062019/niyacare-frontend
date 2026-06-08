@@ -38,7 +38,7 @@ const registerSchema = z.object({
     .max(20, "Username cannot exceed 20 characters")
     .regex(
       /^[a-zA-Z0-9_]+$/,
-      "Username can only contain letters, numbers, and underscores"
+      "Username can only contain letters, numbers, and underscores",
     ),
   email: z
     .string()
@@ -50,13 +50,13 @@ const registerSchema = z.object({
     .min(6, "Password must be at least 6 characters long")
     .regex(
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/,
-      "Password must contain at least one uppercase letter, one lowercase letter, and one number"
+      "Password must contain at least one uppercase letter, one lowercase letter, and one number",
     ),
   phone: z
     .string()
     .min(1, "Phone number is required")
     .min(10, "Phone number must be at least 10 digits")
-    .regex(/^[\d\s()+\-]+$/, "Please enter a valid phone number"),
+    .regex(/^[\d\s()+-]+$/, "Please enter a valid phone number"),
   gender: z.enum(["Male", "Female", "Other"], {
     required_error: "Please select your gender",
   }),
